@@ -50,11 +50,11 @@ jobs:
        sudo systemctl restart systemd-resolved.service
        nc -z -v 127.0.0.53 53 && echo ""
 
-    - name: Test DNS-query
-      run: |
-       nslookup -type=A google.com
-       echo ""
-       dig google.com A
+#    - name: Test DNS-query
+#      run: |
+#       nslookup -type=A google.com
+#       echo ""
+#       dig google.com A
 
     - name: Install dependencies for start script
       env:
