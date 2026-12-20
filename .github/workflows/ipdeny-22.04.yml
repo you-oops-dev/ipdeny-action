@@ -103,14 +103,17 @@ jobs:
     - name: Create for Mat1RX ipset.conf
       run: |
         curl --max-time 120 --retry-delay 3 --retry 10 -4s -# https://www.ipdeny.com/ipblocks/data/countries/ru.zone | sudo tee /tmp/ru.txt &>/dev/null
-        if [[ -f /tmp/ru.txt ]]; then
-        if [[ -s /tmp/ru.txt ]]; then
-          echo -e "\e[1;33mNo empty ru.txt...\033[0m"
+        curl --max-time 120 --retry-delay 3 --retry 10 -4s -# https://www.ipdeny.com/ipblocks/data/countries/ge.zone | sudo tee /tmp/ge.txt &>/dev/null
+        if [[ -f /tmp/ru.txt && -f /tmp/ge.txt ]]; then
+        if [[ -s /tmp/ru.txt && -s /tmp/ge.txt ]]; then
+          echo -e "\e[1;33mNo empty ru.txt and ge.txt...\033[0m"
           sudo truncate -s 0 /etc/iptables/ipsets
           sudo cp -f ./ipset.conf /etc/iptables/ipsets
           sudo systemctl restart ipset.service
           sudo ipset -N RU hash:net
           for RU in $(cat /tmp/ru.txt | sort -u ); do sudo ipset -A RU "$RU";done
+          sudo ipset -N GE hash:net
+          for GE in $(cat /tmp/ge.txt | sort -u ); do sudo ipset -A GE "$GE";done
           sudo truncate -s 0 /etc/iptables/ipsets
           sudo ipset save | sudo tee /etc/iptables/ipsets &>/dev/null
           sudo systemctl restart ipset.service
